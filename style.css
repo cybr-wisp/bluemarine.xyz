@@ -132,3 +132,7 @@ article.watchlist-note p{margin:0 0 9px;}
 article.watchlist-note p:last-child{margin-bottom:0;}
 article.watchlist-note mark{background:linear-gradient(transparent 22%,#fff2b5 22%,#fff2b5 91%,transparent 91%);color:inherit;padding:0 .1em;box-decoration-break:clone;}
 dialog:has(article.watchlist-note){padding:28px 32px;box-sizing:border-box;max-width:92vw;max-height:90vh;overflow:auto;}
+
+#files:not(.rows):not(.grid) .mantra-item { --x: 40% !important; --y: 34% !important; width: 160px; }
+#files:not(.rows) .mantra-item i { width: 100%; aspect-ratio: 736 / 414; }
+.mantra-item span::before { display: none; }

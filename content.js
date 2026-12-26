@@ -19,6 +19,7 @@ const film=["La Pianiste","la-pianiste","center",100];
 const movieBooks=[["A24 — Movie Log","a24-movie-log","center",100],["Sofia Coppola — Archive 1999–2023","sofia-coppola-archive","center",100]];
 const cinemaItems=[film,...movieBooks];
 entries[4].push(...cinemaItems);
+const mantra=["mantra","mantra","center",100];
 const all=[...photos,...entries.flat()]
 const tagOf=row=>all.indexOf(row)%7
-const collection=n=>n<2?photos:n<=4?entries[n]:n===6?[...folders,...photos]:n===8?all.slice(0,4):n===21?cinemaItems:n>=17?[]:n>=9&&n<16?all.filter(row=>tagOf(row)===n-9):all
+const collection=n=>n<2?photos:n<=4?entries[n]:n===5?[mantra]:n===6?[...folders,...photos]:n===8?all.slice(0,4):n===21?cinemaItems:n>=17?[]:n>=9&&n<16?all.filter(row=>tagOf(row)===n-9):all
