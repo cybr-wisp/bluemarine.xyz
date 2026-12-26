@@ -118,3 +118,6 @@ main section{min-height:0}
 .resize-edge[data-edge=nw]{top:0;left:0;cursor:nwse-resize}.resize-edge[data-edge=ne]{top:0;right:0;cursor:nesw-resize}
 .resize-edge[data-edge=sw]{bottom:0;left:0;cursor:nesw-resize}.resize-edge[data-edge=se]{bottom:0;right:0;cursor:nwse-resize}
 .window-maximized .resize-edge{display:none}
+/* Personal archive sidebar */
+main aside{width:23%;min-width:135px}nav button{text-align:left;white-space:normal;line-height:1.25;min-height:24px}nav button svg{color:#cd7095}nav button.active{background:#d2d2d5}#files.grid{grid-auto-rows:minmax(85px,13cqw)}
+@media(max-width:700px),(orientation:portrait){main aside{width:100%;min-width:0;max-height:35%;overflow:auto}nav:first-of-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:2px}nav:first-of-type button:nth-child(n+5){display:flex}nav button{font-size:12px;white-space:normal}#tags{display:flex}}

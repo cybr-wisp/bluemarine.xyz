@@ -4,10 +4,8 @@ const icons=['','M3 4H21V20H3Z M3 16L9 10L14 15L17 12L21 16 M17 8a1.5 1.5 0 1 1-
 let listMode=false,page=0,trail=[0],cursor=0,grid=false,sorted=false,layer=1
 const points=[[17,26],[24,21],[38,12],[50,18],[60,12],[72,16],[70,31],[55,34],[39,30],[28,38],[13,45],[22,54],[44,49],[61,51],[74,46],[32,65],[47,71],[66,66],[72,63]]
 points.push([6,28],[9,49],[18,41],[22,67],[34,24],[38,45],[49,29],[48,53],[58,22],[58,65],[67,43],[80,31],[81,55],[76,71],[29,50])
-sections.slice(1,5).forEach((title,i)=>{
- const b=document.createElement('button')
- b.innerHTML=icon(icons[i+1])+title;b.onclick=()=>go(i+1);$('nav').append(b)
-})
+const sidebarIcons=['M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 6V12L16 14','M3 8H17V14Q17 19 10 19Q3 19 3 14Z M17 9H20Q24 12 20 15H17 M2 22H20 M7 2V5 M12 2V5','M12 2L14 9L21 12L14 14L12 22L9 14L2 12L9 9Z','M3 4H21V20H3Z M3 16L9 10L14 15L17 12L21 16','M8 17V5L21 2V15 M8 9L21 6 M8 17a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0 M21 15a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0','M2 5H22V20H2Z M2 10H22 M8 5L5 10 M15 5L12 10 M21 5L18 10','M12 4H4V20H20V12 M10 14L11 10L19 2L22 5L14 13Z','M3 4H21V16H10L4 21V16H3Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M8 3L2 7L5 13L8 11V21H16V11L19 13L22 7L16 3Q12 8 8 3Z'];
+sections.slice(0,10).forEach((title,i)=>{const b=document.createElement('button');b.dataset.page=i;b.innerHTML=icon(sidebarIcons[i])+title;b.onclick=()=>go(i);$('nav').append(b);});
 function action(id,path,fn){const b=$('#'+id);b.innerHTML=icon(path);b.onclick=fn}
 action('back','M15 5L8 12L15 19',()=>go(trail[--cursor],false))
 action('next','M9 5L16 12L9 19',()=>go(trail[++cursor],false))
@@ -17,17 +15,17 @@ action('find','M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0 M15 15L21 21',()=>{input.hid
 input.oninput=draw
 function go(n,push=true){
  if(push&&page!==n){trail.splice(++cursor);trail.push(n)}
- page=n;grid=listMode||n!==0;sorted=false;input.value='';input.hidden=true
+ page=n;grid=true;sorted=false;input.value='';input.hidden=true
  $('#back').disabled=!cursor;$('#next').disabled=cursor===trail.length-1
  $('#home').textContent=sections[n].toUpperCase()
- Array.from(document.querySelectorAll("nav button:not(#music)")).forEach((b,i)=>b.classList.toggle('active',n===i+1))
+ Array.from(document.querySelectorAll("nav button[data-page]")).forEach((b,i)=>b.classList.toggle('active',n===Number(b.dataset.page)))
  draw()
 }
 function draw(){
  files.replaceChildren();files.className=listMode?'rows':grid?'grid':'';$('#list').setAttribute('aria-pressed',listMode);files.scrollTop=0
- const data=collection(page).filter(a=>a[0].includes(input.value.toLowerCase()))
+ const data=collection(page).filter(a=>a[0].toLowerCase().includes(input.value.toLowerCase()))
  if(sorted)data.sort((a,b)=>a[0].localeCompare(b[0]))
- if(!data.length)files.innerHTML='<p style="padding:2em;color:#888">No matching files</p>'
+ if(!data.length)files.innerHTML='<p style="padding:2em;color:#888">'+(page===0?'Recently opened files will appear here.':page===4?'Open the music player to add songs.':'No files yet')+'</p>'
  if(listMode&&data.length)files.innerHTML='<div class="headings"><span>Name</span><span>Kind</span><span>Tag</span></div>'
  data.forEach(([name,src,pos,zoom],i)=>{
  const b=document.createElement('button'),[x,y]=points[i%points.length],photo=zoom!==undefined
@@ -38,7 +36,7 @@ function draw(){
  if(photo)b.firstChild.style.background='url('+src+'.webp) '+pos+' / '+(zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
  else b.firstChild.innerHTML=icon('M5 2H14L19 7V22H5Z M14 2V7H19 M8 11H16 M8 15H16')
  if(listMode){
- for(const value of [photo?'Image':'Text',sections[9+tagOf(data[i])]]){
+ for(const value of [photo?'Image':'Text',sections[10+tagOf(data[i])]]){
  const col=document.createElement('small');col.textContent=value;b.append(col)
  }
  }
@@ -58,7 +56,7 @@ function draw(){
  }
  b.onclick=e=>{
  if(moved&&e.detail)return
- const a=$('article');a.textContent=photo?label:src
+ remember(data[i]);const a=$('article');a.textContent=photo?label:src
  if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
  modal.showModal()
  }
@@ -67,14 +65,7 @@ function draw(){
 }
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 
-const extra=['M2 4H22V18H2Z M8 21H16 M12 18V21','M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 6V12L16 14','M6 19a5 5 0 0 1 0-10a7 7 0 0 1 14 2a4 4 0 0 1-1 8Z','M2 6H9L11 8H22V20H2Z M2 11H22']
-sections.forEach((name,n)=>{
- if(n<5)return
- const b=document.createElement('button')
- b.innerHTML=(n<9?icon(extra[n-5]):n===16?icon('M15 12a6 6 0 1 1-12 0a6 6 0 1 1 12 0 M10 6H15a6 6 0 0 1 0 12H10'):'<em style="background:'+colors[n-9]+'"></em>')+name
- b.onclick=()=>go(n)
- $(n<7?'nav':n<9?'#cloud':'#tags').append(b)
-})
+sections.slice(10).forEach((name,i)=>{const n=i+10,b=document.createElement('button');b.dataset.page=n;b.innerHTML=(i<7?'<em style="background:'+colors[i]+'"></em>':icon('M3 4H12L22 14L14 22L3 12Z'))+name;b.onclick=()=>go(n);$('#tags').append(b);});
 function options(list){
  const a=$('article');a.replaceChildren()
  for(const [title,fn] of list){
@@ -82,19 +73,17 @@ function options(list){
  }
  modal.showModal()
 }
-action('share','M5 9H3V22H21V9H18 M12 15V2L7 7 M12 2L17 7',()=>options([['Copy portfolio link',()=>navigator.clipboard.writeText('https://bluemarine.convivialbell16.chatgpt.site')]]))
-action('tag','M3 4H12L22 14L14 22L3 12Z M8 8h1',()=>go(16))
+action('share','M5 9H3V22H21V9H18 M12 15V2L7 7 M12 2L17 7',()=>options([['Copy portfolio link',()=>navigator.clipboard.writeText('https://bluemarine.xyz')]]))
+action('tag','M3 4H12L22 14L14 22L3 12Z M8 8h1',()=>go(17))
 action('more','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M7 12h1 M11.5 12h1 M16 12h1',()=>options([['Return to collage',()=>go(0)],['Reset layout',()=>go(page)],['Zoom window',()=>toggleFinderZoom()]]))
 go(0)
 action('list','M3 5H5 M9 5H22 M3 12H5 M9 12H22 M3 19H5 M9 19H22',()=>{
- listMode=!listMode;grid=listMode||page!==0;draw()
+ listMode=!listMode;grid=true;draw()
 })
-const music=document.createElement('button'),player=$('#player'),audio=$('audio'),upload=$('#upload'),seek=$('#progress')
-music.id='music'
-music.innerHTML=icon('M8 17V5L21 2V15 M8 9L21 6 M8 17a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0 M21 15a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0')+'Music'
-$('nav').insertBefore(music,$('nav').children[4])
-music.onclick=()=>{player.hidden=!player.hidden;music.classList.toggle('active',!player.hidden)}
-$('#bar button').onclick=music.onclick
+const music=$('nav button[data-page="4"]'),player=$('#player'),audio=$('audio'),upload=$('#upload'),seek=$('#progress')
+music.id='music';
+music.onclick=()=>{go(4);player.hidden=false;music.classList.add('active');};
+$('#bar button').onclick=()=>{player.hidden=true;}
 const tracks=[]
 let index=-1,url,coverUrl
 const art=$('#art'), coverInput=$('#cover-upload'), metadata=[]
