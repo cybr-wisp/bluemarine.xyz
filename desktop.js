@@ -31,7 +31,8 @@ function draw(){
  if(listMode&&data.length)files.innerHTML='<div class="headings"><span>Name</span><span>Kind</span><span>Tag</span></div>'
  data.forEach(([name,src,pos,zoom],i)=>{
  const b=document.createElement('button'),[x,y]=points[i%points.length],photo=zoom!==undefined,folder=pos==='folder'
- const label=photo?name+'.webp':name
+ const isFilm=name===film[0]&&src===film[1];
+ const label=isFilm?name:photo?name+'.webp':name
  b.className='item'+(folder?' folder':'')
  b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+[66,77,62,70][i%4]+'%;--ratio:'+['1','1.25','.83'][i%3]+';--tag:'+colors[tagOf(data[i])]
  b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label
@@ -59,7 +60,14 @@ function draw(){
  b.onclick=e=>{
  if(moved&&e.detail)return
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
- const a=$('article');a.textContent=photo?label:src
+ const a=$('article');a.classList.toggle('film-note',isFilm);
+ if(isFilm){
+ a.innerHTML='<img class="film-header" src="la-pianiste.webp" alt="Still from La Pianiste"><h1>La Pianiste</h1><p class="film-subtitle">The Piano Teacher · 2001 · Michael Haneke</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
+ const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-la-pianiste')||''}catch(e){};
+ review.oninput=()=>{try{localStorage.setItem('bluemarine-la-pianiste',review.value)}catch(e){}};
+ modal.showModal();return;
+ }
+ a.textContent=photo?label:src
  if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
  modal.showModal()
  }
@@ -77,7 +85,7 @@ sections.forEach((name,n)=>{
  if(n===6)$('nav').prepend(b);else $(n<7?'nav':n<9?'#cloud':'#tags').append(b)
 })
 function options(list){
- const a=$('article');a.replaceChildren()
+ const a=$('article');a.classList.remove('film-note');a.replaceChildren()
  for(const [title,fn] of list){
  const b=document.createElement('button');b.textContent=title;b.onclick=()=>{modal.close();fn()};a.append(b)
  }

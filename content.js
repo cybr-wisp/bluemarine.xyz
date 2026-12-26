@@ -15,6 +15,8 @@ sections.push('Desktop','Recents','iCloud Drive','Shared','Red','Orange','Yellow
 const folderNames=["cafe directory","little things","post-cards","music","cinema","writings","conversations","things i’m learning","fashun"]
 const folders=folderNames.map((name,i)=>[name,17+i,"folder"])
 sections.push(...folderNames)
+const film=["La Pianiste","la-pianiste","center",100];
+entries[4].push(film);
 const all=[...photos,...entries.flat()]
 const tagOf=row=>all.indexOf(row)%7
-const collection=n=>n<2?photos:n<=4?entries[n]:n===6?[...folders,...photos]:n===8?all.slice(0,4):n>=17?[]:n>=9&&n<16?all.filter(row=>tagOf(row)===n-9):all
+const collection=n=>n<2?photos:n<=4?entries[n]:n===6?[...folders,...photos]:n===8?all.slice(0,4):n===21?[film]:n>=17?[]:n>=9&&n<16?all.filter(row=>tagOf(row)===n-9):all
