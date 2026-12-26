@@ -1,3 +1,19 @@
+function imagePath(src) {
+    const cinema = [
+        'la-pianiste',
+        'a24-movie-log',
+        'sofia-coppola-archive'
+    ];
+
+    const folder = cinema.includes(src)
+        ? 'cinema'
+        : src === 'mantra'
+            ? 'desktop'
+            : 'photos';
+
+    return 'assets/images/' + folder + '/' + src + '.webp';
+}
+
 const $=s=>document.querySelector(s),box=$('main'),files=$('#files'),input=$('input[type=search]'),modal=$('dialog')
 const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 const icons=['','M3 4H21V20H3Z M3 16L9 10L14 15L17 12L21 16 M17 8a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0','M12 4H4V20H20V12 M10 14L11 10L19 2L22 5L14 13Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M2 5H22V20H2Z M2 10H22 M8 5L5 10 M15 5L12 10 M21 5L18 10']
@@ -37,7 +53,7 @@ function draw(){
  b.className='item'+(folder?' folder':'')+(src==='mantra'?' mantra-item':'')
  b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+[66,77,62,70][i%4]+'%;--ratio:'+['1','1.25','.83'][i%3]+';--tag:'+colors[tagOf(data[i])]
  b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label
- if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+src+'.webp) '+pos+' / '+(isBook||src==='mantra'?'contain':zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
+ if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+imagePath(src)+') '+pos+' / '+(isBook||src==='mantra'?'contain':zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
  else b.firstChild.innerHTML=icon('M5 2H14L19 7V22H5Z M14 2V7H19 M8 11H16 M8 15H16')
  if(listMode){
  for(const value of [folder?'Folder':photo?'Image':'Text',folder?'—':sections[9+tagOf(data[i])]]){
@@ -63,7 +79,7 @@ function draw(){
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
  const a=$('article');a.classList.toggle('film-note',isFilm);a.classList.toggle('watchlist-note',name==='watchlist.txt');a.style.whiteSpace='';
  if(isFilm){
- a.innerHTML='<img class="film-header" src="'+src+'.webp" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
+ a.innerHTML='<img class="film-header" src="'+imagePath(src)+'" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
  if(src==='la-pianiste'){a.querySelector('label').remove();a.querySelector('textarea').remove();const link=document.createElement('a');link.href='pages/cinema/la-pianiste-notes.html';link.className='film-review-link';link.textContent='Want to read my thoughts on the movie?';a.append(link);modal.showModal();return;}
  const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-'+src)||''}catch(e){};
  review.oninput=()=>{try{localStorage.setItem('bluemarine-'+src,review.value)}catch(e){}};
@@ -71,7 +87,7 @@ function draw(){
  }
  a.style.whiteSpace=photo?'':'pre-wrap';a.textContent=photo?label:src
  if(name==='watchlist.txt'&&!photo){a.replaceChildren();String(src).split(/\n\s*\n/).forEach((line,i)=>{const p=document.createElement(i===0?'h2':'p');const match=line.match(/^(.*?) (\(\d{4}\).*)$/);if(match){const title=document.createElement('strong');title.textContent=match[1];const [year,...credit]=match[2].split(' — ');const director=document.createElement('span');director.className='film-director';director.textContent=credit.length?' — '+credit.join(' — '):'';p.append(title,document.createTextNode(' '+year),director);}else p.textContent=line;a.append(p);});}
- if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
+ if(photo){const img=new Image();img.src=imagePath(src);img.alt=name;a.prepend(img)}
  modal.showModal()
  }
  files.append(b)
