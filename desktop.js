@@ -61,7 +61,7 @@ function draw(){
  b.onclick=e=>{
  if(moved&&e.detail)return
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
- const a=$('article');a.classList.toggle('film-note',isFilm);a.style.whiteSpace='';
+ const a=$('article');a.classList.toggle('film-note',isFilm);a.classList.toggle('watchlist-note',name==='watchlist.txt');a.style.whiteSpace='';
  if(isFilm){
  a.innerHTML='<img class="film-header" src="'+src+'.webp" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
  if(src==='la-pianiste'){a.querySelector('label').remove();a.querySelector('textarea').remove();const link=document.createElement('a');link.href='la-pianiste-notes.html';link.className='film-review-link';link.textContent='Want to read my thoughts on the movie?';a.append(link);modal.showModal();return;}
@@ -70,6 +70,7 @@ function draw(){
  modal.showModal();return;
  }
  a.style.whiteSpace=photo?'':'pre-wrap';a.textContent=photo?label:src
+ if(name==='watchlist.txt'&&!photo){a.replaceChildren();String(src).split(/\n\s*\n/).forEach((line,i)=>{const p=document.createElement(i===0?'h2':'p');const match=line.match(/^(.*?) (\(\d{4}\).*)$/);if(match){const mark=document.createElement('mark');mark.textContent=match[1];p.append(mark,document.createTextNode(' '+match[2]));}else p.textContent=line;a.append(p);});}
  if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
  modal.showModal()
  }
