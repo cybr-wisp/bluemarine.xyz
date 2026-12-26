@@ -10,3 +10,13 @@ node_modules/
 Thumbs.db
 .vscode/
 .vercel/
+
+# Local archives and temporary files
+*.zip
+*.bak
+*.tmp
+__pycache__/
+.venv/
+node_modules/
+Thumbs.db
+.DS_Store
