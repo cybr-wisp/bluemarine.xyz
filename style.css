@@ -126,4 +126,9 @@ article.film-note{width:min(440px,70vw);text-align:left;white-space:normal;paddi
 .film-review-link{display:block;margin:24px 0 8px;color:#a33c65;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 
 
-article.watchlist-note{font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-size:23px;line-height:1.45;white-space:normal!important;}article.watchlist-note h2{font:inherit;font-size:28px;margin:0 0 22px;}article.watchlist-note p{margin:0 0 15px;}article.watchlist-note mark{background:#fff0ad;color:inherit;padding:0 .12em;box-decoration-break:clone;}
+article.watchlist-note{width:min(510px,76vw);font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-size:17px;line-height:1.35;white-space:normal!important;letter-spacing:.01em;}
+article.watchlist-note h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-style:normal;font-weight:500;font-size:16px;line-height:1.4;margin:0 0 18px;letter-spacing:normal;}
+article.watchlist-note p{margin:0 0 9px;}
+article.watchlist-note p:last-child{margin-bottom:0;}
+article.watchlist-note mark{background:linear-gradient(transparent 22%,#fff2b5 22%,#fff2b5 91%,transparent 91%);color:inherit;padding:0 .1em;box-decoration-break:clone;}
+dialog:has(article.watchlist-note){padding:28px 32px;box-sizing:border-box;max-width:92vw;max-height:90vh;overflow:auto;}
