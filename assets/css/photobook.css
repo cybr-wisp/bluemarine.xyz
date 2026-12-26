@@ -1,0 +1,44 @@
+#coppola-dialog{box-sizing:border-box;width:min(820px,94vw);max-width:94vw;max-height:94vh;padding:0 24px 16px;background:#faf9f6;border:1px solid #d8d5cf;border-radius:15px;overflow:auto;color:#39352e;box-shadow:0 25px 70px #0003;outline:none}
+#coppola-dialog::backdrop{background:#fff9;backdrop-filter:blur(5px)}
+#coppola-dialog .book-top,#coppola-dialog .book-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px system-ui;position:relative}
+#coppola-dialog .book-top{height:48px;justify-content:center;border-bottom:1px solid #e9e5df}
+#coppola-dialog .book-top>span:last-child{position:absolute;right:0;color:#a49a88}
+#coppola-dialog button{position:static;inset:auto;transform:none;border:0;background:transparent;color:#61594e;cursor:pointer;font:13px system-ui;padding:8px 12px;min-width:0;min-height:0;border-radius:6px}
+#coppola-dialog button:focus-visible{outline:2px solid #a86c85;outline-offset:3px}
+#coppola-dialog .book-close{position:absolute;left:0;right:auto;top:50%;transform:translateY(-50%);background:#ed665d;border:1px solid #d8544d;border-radius:50%;width:22px;height:22px;padding:0;color:#762b27;font:18px/19px system-ui;display:grid;place-items:center;z-index:10}
+#coppola-dialog .book-controls button:hover:not(:disabled){background:#ebe7df}#coppola-dialog button:disabled{opacity:.3;cursor:default}
+#coppola-dialog .spread{position:relative;isolation:isolate;display:flex;margin:22px 4px 24px;perspective:1800px;aspect-ratio:1.65;max-height:65vh;background:#c5bda7;border-radius:3px;box-shadow:0 3px 0 #e5ddca,0 5px 0 #bfb6a1,0 7px 0 #e7deca,0 9px 0 #bcb39f,0 12px 0 #8e8874,0 20px 25px #0003}
+
+
+#coppola-dialog .leaf img{width:100%;min-height:0;flex:1;object-fit:contain}#coppola-dialog .leaf em{font:italic 17px 'EB Garamond',Georgia,serif;text-align:center}#coppola-dialog .leaf small{font:11px system-ui;color:#8b8172}
+#coppola-dialog .turn{position:absolute;top:0;left:50%;transform-origin:left center;z-index:4;backface-visibility:hidden;animation:bookturn .72s cubic-bezier(.3,.1,.2,1) forwards;pointer-events:none}#coppola-dialog .turn.back{left:0;transform-origin:right center;animation-name:bookback}@keyframes bookturn{0%{transform:rotateY(0)}65%{transform:rotateY(-120deg)}100%{transform:rotateY(-180deg)}}@keyframes bookback{to{transform:rotateY(180deg)}}
+#coppola-dialog .missing{display:grid;place-content:center;text-align:center;gap:10px;flex:1;color:#8b8172;font:italic 15px Georgia}#coppola-dialog .missing a{color:inherit;font:12px system-ui}
+@media(max-width:520px){#coppola-dialog{padding:0 12px 12px}#coppola-dialog .leaf em{font-size:13px}#coppola-dialog .missing{font-size:12px}#coppola-dialog .missing a{font-size:10px}}@media(prefers-reduced-motion:reduce){#coppola-dialog .turn{animation-duration:.01s}}
+
+/* StPageFlip owns page geometry and animation. */
+#coppola-dialog .book-stage{margin:20px 0 25px;position:relative;width:100%;min-height:160px;filter:drop-shadow(0 12px 10px #51452e30);}
+#coppola-dialog .flip-host{margin:auto;box-shadow:0 3px 0 #e5ddca,0 5px 0 #bfb6a1,0 7px 0 #e7deca,0 9px 0 #8e8874;}
+
+
+#coppola-dialog .book-top{z-index:20;}#coppola-dialog .book-controls{z-index:20;}
+
+/* Isolate the flipping canvas from the window chrome. */
+#coppola-dialog{overflow:hidden;max-height:calc(100dvh - 24px)}
+#coppola-dialog .book-stage{overflow:hidden;isolation:isolate;min-height:0;filter:none;box-shadow:0 8px 15px #51452e25;}
+#coppola-dialog .flip-host{position:relative;overflow:hidden;box-shadow:none;}
+
+#coppola-dialog .leaf-content{height:100%;box-sizing:border-box;padding:7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;}
+#coppola-dialog .book-close{display:flex;align-items:center;justify-content:center;line-height:1;font-size:0;appearance:none;box-sizing:border-box;}
+#coppola-dialog .book-close svg{display:block;width:10px;height:10px;flex:none;pointer-events:none;}
+#coppola-dialog .book-controls{height:34px;}
+
+/* Neutral, uncoated notebook paper; geometry belongs to PageFlip. */
+#coppola-dialog .leaf{box-sizing:border-box;background:#faf9f6 url('../images/coppola/paper-grain.webp') repeat;background-size:160px 160px;color:#393735;overflow:hidden;}
+#coppola-dialog{background:#fcfbf9;}
+#coppola-dialog .book-stage{box-shadow:0 3px 0 #e5e3df,0 6px 0 #d9d7d2,0 12px 20px #0002;}
+#coppola-dialog .leaf{background-color:#faf9f6;opacity:1;backface-visibility:hidden;}
+#coppola-dialog .leaf.--left .leaf-content{background:linear-gradient(to left,#514b3829,#514b380d 12px,transparent 35px);border-right:1px solid #b9b5ad;}
+#coppola-dialog .leaf.--right .leaf-content{background:linear-gradient(to right,#514b3822,#514b380b 12px,transparent 35px);border-left:1px solid #d0ccc4;}
+#coppola-dialog .book-stage{background:#e0ddd6;box-shadow:0 2px 0 #e5e3df,0 4px 0 #c9c6bf,0 6px 0 #e5e3df,0 12px 20px #0002;}
+#coppola-dialog .book-stage:not(.turning)::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa69e;pointer-events:none;z-index:30;}
+#coppola-dialog .book-sound{position:absolute;right:0;padding:5px;}
