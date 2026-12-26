@@ -12,12 +12,12 @@ function action(id,path,fn){const b=$('#'+id);b.innerHTML=icon(path);b.onclick=f
 action('back','M15 5L8 12L15 19',()=>go(trail[--cursor],false))
 action('next','M9 5L16 12L9 19',()=>go(trail[++cursor],false))
 action('layout','M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',()=>{grid=listMode||!grid;listMode=false;draw()})
-action('sort','M3 6H16 M3 11H12 M3 16H8 M18 10V21L15 18 M18 21L21 18',()=>{sorted=!sorted;grid=true;draw()})
+action('sort','M3 6H16 M3 11H12 M3 16H8 M18 10V21L15 18 M18 21L21 18',()=>{sorted=!sorted;grid=false;draw()})
 action('find','M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0 M15 15L21 21',()=>{input.hidden=!input.hidden;input.value='';input.focus();draw()})
 input.oninput=draw
 function go(n,push=true){
  if(push&&page!==n){trail.splice(++cursor);trail.push(n)}
- page=n;grid=listMode||n!==0;sorted=false;input.value='';input.hidden=true
+ page=n;grid=false;sorted=false;input.value='';input.hidden=true
  $('#back').disabled=!cursor;$('#next').disabled=cursor===trail.length-1
  $('#home').textContent=sections[n].toUpperCase()
  Array.from(document.querySelectorAll("nav button:not(#music)")).forEach((b,i)=>b.classList.toggle('active',n===Number(b.dataset.page)))
@@ -30,7 +30,7 @@ function draw(){
  if(!data.length)files.innerHTML='<p style="padding:2em;color:#888">No matching files</p>'
  if(listMode&&data.length)files.innerHTML='<div class="headings"><span>Name</span><span>Kind</span><span>Tag</span></div>'
  data.forEach(([name,src,pos,zoom],i)=>{
- const b=document.createElement('button'),[x,y]=points[i%points.length],photo=zoom!==undefined,folder=pos==='folder'
+ const b=document.createElement('button'),[x,y]=(page===4?[[17,26],[20,57],[62,9],[71,30]]:page===21?[[20,57],[62,9],[71,30]]:points)[i%points.length],photo=zoom!==undefined,folder=pos==='folder'
  const isFilm=cinemaItems.some(row=>row[1]===src);
  const isBook=movieBooks.some(row=>row[1]===src);
  const label=isFilm?name:photo?name+'.webp':name
@@ -46,7 +46,7 @@ function draw(){
  }
  let moved=false
  b.onpointerdown=e=>{
- moved=false;if(grid)return
+ moved=false;if(grid||listMode)return
  const left=b.offsetLeft,top=b.offsetTop
  b.style.zIndex=++layer;b.setPointerCapture(e.pointerId)
  b.onpointermove=m=>{
@@ -61,14 +61,14 @@ function draw(){
  b.onclick=e=>{
  if(moved&&e.detail)return
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
- const a=$('article');a.classList.toggle('film-note',isFilm);
+ const a=$('article');a.classList.toggle('film-note',isFilm);a.style.whiteSpace='';
  if(isFilm){
  a.innerHTML='<img class="film-header" src="'+src+'.webp" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
  const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-'+src)||''}catch(e){};
  review.oninput=()=>{try{localStorage.setItem('bluemarine-'+src,review.value)}catch(e){}};
  modal.showModal();return;
  }
- a.textContent=photo?label:src
+ a.style.whiteSpace=photo?'':'pre-wrap';a.textContent=photo?label:src
  if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
  modal.showModal()
  }
@@ -97,7 +97,7 @@ action('tag','M3 4H12L22 14L14 22L3 12Z M8 8h1',()=>go(16))
 action('more','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M7 12h1 M11.5 12h1 M16 12h1',()=>options([['Return to collage',()=>go(0)],['Reset layout',()=>go(page)],['Zoom window',()=>toggleFinderZoom()]]))
 go(6)
 action('list','M3 5H5 M9 5H22 M3 12H5 M9 12H22 M3 19H5 M9 19H22',()=>{
- listMode=!listMode;grid=listMode||page!==0;draw()
+ listMode=!listMode;grid=false;draw()
 })
 const music=document.createElement('button'),player=$('#player'),audio=$('audio'),upload=$('#upload'),seek=$('#progress')
 music.id='music'

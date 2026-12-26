@@ -8,7 +8,7 @@ const photos=[
  ['pine_trees','coast','left bottom',220],['stripes','0','center bottom',220],['pink','2','left center',200]
 ]
 const sections=["What's in my bag",'Photos','Writing','Books','Movies']
-const entries=[[],[],[['window_seat.txt','A window seat, a flat white, and an hour to spare.']], [['reading_list.txt','Never Let Me Go — Kazuo Ishiguro\n\nThe Bell Jar — Sylvia Plath\n\nA Room of One’s Own — Virginia Woolf']], [['watchlist.txt','Films to watch']]] 
+const entries=[[],[],[['window_seat.txt','A window seat, a flat white, and an hour to spare.']], [['reading_list.txt','Never Let Me Go — Kazuo Ishiguro\n\nThe Bell Jar — Sylvia Plath\n\nA Room of One’s Own — Virginia Woolf']], [['watchlist.txt','Films to watch\n\nBuffalo ’66 (1998) — Dir. Vincent Gallo\n\nIn the Mood for Love (2000) — Dir. Wong Kar-wai\n\nWhiplash (2014) — Dir. Damien Chazelle\n\nThe Body (2026) — Dir. Quinn Shephard, Kevin Phillips & Gina Gammell\n\nChungking Express (1994) — Dir. Wong Kar-wai\n\nLa Piscine (1969) — Dir. Jacques Deray\n\nGhost in the Shell (1995) — Dir. Mamoru Oshii\n\nCrash (1996) — Dir. David Cronenberg\n\nLost in Translation (2003) — Dir. Sofia Coppola']]] 
 photos.push(...photos.slice(0,15).map(([name,src,pos,zoom],i)=>[["coast","latte","dusk","rose","lido","waves","paris","flora","light","sand","view","bakery","blue","sun","sea"][i],src,pos,zoom+25]))
 const colors=['#f3463f','#f59732','#f6d130','#54bd4d','#378aff','#a35adb','#888']
 sections.push('Desktop','Recents','iCloud Drive','Shared','Red','Orange','Yellow','Green','Blue','Purple','Gray','All Tags…')
