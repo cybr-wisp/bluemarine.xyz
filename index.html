@@ -14,12 +14,12 @@
 <button id="restore" onclick="document.body.classList.remove('closed')">Open bluemarine.xyz</button>
 <div id="player" hidden role="region" aria-label="Music player">
 <div id="bar"><button title="Hide player" aria-label="Hide player">×</button>Music</div>
-<div class="track"><div class="art">♫</div><div><strong id="song">Choose a song</strong><div id="status" aria-live="polite">Plays locally on this device</div></div></div>
+<div class="track"><button class="art" id="art" title="Choose custom cover" aria-label="Choose custom cover"><span>♫</span><img hidden alt="Album artwork"></button><div><strong id="song">Choose a song</strong><div id="artist" hidden></div><div id="status" aria-live="polite">Plays locally on this device</div></div></div>
 <div class="transport"><button id="prev" title="Previous song"></button><button id="play" title="Play"></button><button id="skip" title="Next song"></button></div>
 <input id="progress" type="range" aria-label="Seek" min="0" max="1000" value="0" disabled>
 <div id="times"><span>0:00</span><span>0:00</span></div>
 <button id="pick">＋ Add songs</button><input type="file" accept="audio/*" multiple hidden id="upload">
-<div id="queue"></div><audio></audio>
+<input type="file" accept="image/*" hidden id="cover-upload"><div id="queue"></div><audio></audio>
 </div>
 <dialog><button onclick="this.parentNode.close()" title="Close preview">×</button><article></article></dialog>
-<script src="content.js"></script><script src="desktop.js"></script></html>
+<script src="content.js"></script><script src="metadata.js"></script><script src="desktop.js"></script></html>

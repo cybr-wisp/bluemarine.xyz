@@ -96,7 +96,19 @@ $('nav').insertBefore(music,$('nav').children[4])
 music.onclick=()=>{player.hidden=!player.hidden;music.classList.toggle('active',!player.hidden)}
 $('#bar button').onclick=music.onclick
 const tracks=[]
-let index=-1,url
+let index=-1,url,coverUrl
+const art=$('#art'), coverInput=$('#cover-upload'), metadata=[]
+function showMetadata(){
+ const m=metadata[index]||{}, img=art.querySelector('img');
+ $('#song').textContent=m.title||tracks[index].name.replace(/\.[^.]+$/,'');
+ $('#artist').textContent=m.artist||'';$('#artist').hidden=!m.artist;
+ if(coverUrl)URL.revokeObjectURL(coverUrl);coverUrl=null;
+ img.hidden=true;art.querySelector('span').hidden=false;img.removeAttribute('src');
+ if(m.cover){img.src=coverUrl=URL.createObjectURL(m.cover);img.hidden=false;art.querySelector('span').hidden=true;}
+}
+let coverTarget=-1;
+art.onclick=()=>{if(index>=0){coverTarget=index;coverInput.click();}};
+coverInput.onchange=()=>{const f=coverInput.files[0];if(f&&coverTarget>=0){metadata[coverTarget].cover=f;metadata[coverTarget].manual=true;if(index===coverTarget)showMetadata();}coverInput.value='';};
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function update(){
  const live=!audio.paused
@@ -120,7 +132,7 @@ function loadTrack(i){
  audio.pause()
  if(url)URL.revokeObjectURL(url)
  audio.src=url=URL.createObjectURL(tracks[index])
- $('#song').textContent=tracks[index].name.replace(/\.[^.]+$/,'')
+ showMetadata()
  Array.from($('#queue').children).forEach((b,k)=>b.classList.toggle('selected',k===index))
  playTrack()
 }
@@ -129,7 +141,9 @@ upload.onchange=()=>{
  const first=tracks.length
  for(const f of upload.files){
  const pos=tracks.push(f)-1,b=document.createElement('button')
+ metadata[pos]={};
  b.textContent=f.name;b.onclick=()=>loadTrack(pos);$('#queue').append(b)
+ readSongMetadata(f).then(m=>{const old=metadata[pos];metadata[pos]={...m,...old};if(m.title)b.textContent=[m.artist,m.title].filter(Boolean).join(' — ');if(index===pos)showMetadata();}).catch(()=>{});
  }
  upload.value=''
  if(first<tracks.length)loadTrack(first)
