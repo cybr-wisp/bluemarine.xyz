@@ -84,7 +84,7 @@ function options(list){
 }
 action('share','M5 9H3V22H21V9H18 M12 15V2L7 7 M12 2L17 7',()=>options([['Copy portfolio link',()=>navigator.clipboard.writeText('https://bluemarine.convivialbell16.chatgpt.site')]]))
 action('tag','M3 4H12L22 14L14 22L3 12Z M8 8h1',()=>go(16))
-action('more','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M7 12h1 M11.5 12h1 M16 12h1',()=>options([['Return to collage',()=>go(0)],['Reset layout',()=>go(page)],['Zoom window',()=>box.classList.toggle('large')]]))
+action('more','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M7 12h1 M11.5 12h1 M16 12h1',()=>options([['Return to collage',()=>go(0)],['Reset layout',()=>go(page)],['Zoom window',()=>toggleFinderZoom()]]))
 go(0)
 action('list','M3 5H5 M9 5H22 M3 12H5 M9 12H22 M3 19H5 M9 19H22',()=>{
  listMode=!listMode;grid=listMode||page!==0;draw()
@@ -168,3 +168,36 @@ bar.onpointerdown=e=>{
  bar.onlostpointercapture=()=>bar.onpointermove=null
 }
 onresize=()=>player.removeAttribute('style')
+
+// Move and resize the Finder window without disturbing its contents.
+let finderRestore=null;
+const clampWindow=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
+function finderRect(){const r=box.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};}
+function setFinderRect(r){box.classList.add('window-positioned');Object.assign(box.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}
+function fitFinder(r){const w=Math.min(r.w,innerWidth),h=Math.min(r.h,innerHeight);return {w,h,x:clampWindow(r.x,0,innerWidth-w),y:clampWindow(r.y,0,innerHeight-h)};}
+function toggleFinderZoom(){
+ if(box.classList.contains('window-maximized')){box.classList.remove('window-maximized');if(finderRestore)setFinderRect(fitFinder(finderRestore));finderRestore=null;}
+ else{finderRestore=finderRect();box.classList.remove('window-positioned');box.removeAttribute('style');box.classList.add('window-maximized');}
+}
+function finderGesture(handle,edge){
+ handle.addEventListener('pointerdown',e=>{
+  if(e.button!==0||box.classList.contains('window-maximized')||(!edge&&e.target.closest('button,input,a')))return;
+  e.preventDefault();const r=finderRect(),sx=e.clientX,sy=e.clientY;
+  const minW=Math.min(480,innerWidth),minH=Math.min(320,innerHeight);
+  handle.setPointerCapture(e.pointerId);box.classList.toggle('window-moving',!edge);
+  const move=m=>{if(m.pointerId!==e.pointerId)return;const dx=m.clientX-sx,dy=m.clientY-sy;let {x,y,w,h}=r;
+   if(!edge){x=clampWindow(x+dx,0,innerWidth-w);y=clampWindow(y+dy,0,innerHeight-h);}
+   else{
+    if(edge.includes('e'))w=clampWindow(w+dx,minW,innerWidth-x);
+    if(edge.includes('s'))h=clampWindow(h+dy,minH,innerHeight-y);
+    if(edge.includes('w')){x=clampWindow(x+dx,0,r.x+r.w-minW);w=r.x+r.w-x;}
+    if(edge.includes('n')){y=clampWindow(y+dy,0,r.y+r.h-minH);h=r.y+r.h-y;}
+   }setFinderRect({x,y,w,h});
+  };
+  const end=()=>{handle.removeEventListener('pointermove',move);box.classList.remove('window-moving');};
+  handle.addEventListener('pointermove',move);handle.addEventListener('lostpointercapture',end,{once:true});
+ });
+}
+for(const edge of ['n','s','e','w','ne','nw','se','sw']){const h=document.createElement('div');h.className='resize-edge';h.dataset.edge=edge;h.setAttribute('aria-hidden','true');box.append(h);finderGesture(h,edge);}
+for(const handle of [$('header'),$('.lights')]){finderGesture(handle,'');handle.addEventListener('dblclick',e=>{if(!e.target.closest('button,input,a'))toggleFinderZoom();});}
+window.addEventListener('resize',()=>{if(box.classList.contains('window-positioned')&&!document.body.classList.contains('closed'))setFinderRect(fitFinder(finderRect()));});
