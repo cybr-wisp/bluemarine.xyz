@@ -64,7 +64,7 @@ function draw(){
  const a=$('article');a.classList.toggle('film-note',isFilm);a.classList.toggle('watchlist-note',name==='watchlist.txt');a.style.whiteSpace='';
  if(isFilm){
  a.innerHTML='<img class="film-header" src="'+src+'.webp" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
- if(src==='la-pianiste'){a.querySelector('label').remove();a.querySelector('textarea').remove();const link=document.createElement('a');link.href='la-pianiste-notes.html';link.className='film-review-link';link.textContent='Want to read my thoughts on the movie?';a.append(link);modal.showModal();return;}
+ if(src==='la-pianiste'){a.querySelector('label').remove();a.querySelector('textarea').remove();const link=document.createElement('a');link.href='pages/cinema/la-pianiste-notes.html';link.className='film-review-link';link.textContent='Want to read my thoughts on the movie?';a.append(link);modal.showModal();return;}
  const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-'+src)||''}catch(e){};
  review.oninput=()=>{try{localStorage.setItem('bluemarine-'+src,review.value)}catch(e){}};
  modal.showModal();return;
