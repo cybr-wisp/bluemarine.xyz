@@ -1,0 +1,17 @@
+// Temporary photos. Each row contains a display name, image, crop position and zoom.
+const photos=[
+ ['riviera','coast','15% 80%',180],['morning','1','25% 45%',155],['sailboat','3','center',100],['bloom','2','left top',190],
+ ['parasol','0','center',100],['horizon','coast','right center',170],['espresso','1','right bottom',190],
+ ['petals','2','center',100],['golden_hour','3','right center',170],['beach_day','0','left bottom',180],
+ ['postcard','coast','center',100],['croissant','1','left top',160],['shutters','2','right bottom',165],
+ ['summer','0','right top',170],['sunset','3','left top',165],['coffee_break','1','center',100],
+ ['pine_trees','coast','left bottom',220],['stripes','0','center bottom',220],['pink','2','left center',200]
+]
+const sections=["What's in my bag",'Photos','Writing','Books','Movies']
+const entries=[[],[],[['window_seat.txt','A window seat, a flat white, and an hour to spare.']], [['reading_list.txt','Never Let Me Go — Kazuo Ishiguro\n\nThe Bell Jar — Sylvia Plath\n\nA Room of One’s Own — Virginia Woolf']], [['watchlist.txt','Films to watch']]] 
+photos.push(...photos.slice(0,15).map(([name,src,pos,zoom],i)=>[["coast","latte","dusk","rose","lido","waves","paris","flora","light","sand","view","bakery","blue","sun","sea"][i],src,pos,zoom+25]))
+const colors=['#f3463f','#f59732','#f6d130','#54bd4d','#378aff','#a35adb','#888']
+sections.push('Desktop','Recents','iCloud Drive','Shared','Red','Orange','Yellow','Green','Blue','Purple','Gray','All Tags…')
+const all=[...photos,...entries.flat()]
+const tagOf=row=>all.indexOf(row)%7
+const collection=n=>n<2?photos:n<=4?entries[n]:n===6?[...all].reverse().slice(0,6):n===8?all.slice(0,4):n>=9&&n<16?all.filter(row=>tagOf(row)===n-9):all
