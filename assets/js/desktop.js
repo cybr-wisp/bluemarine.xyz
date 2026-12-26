@@ -1,4 +1,5 @@
 function imagePath(src) {
+    if(src==='coppola-book') return 'assets/images/coppola/cover.webp';
     const cinema = [
         'la-pianiste',
         'a24-movie-log',
@@ -20,9 +21,9 @@ const icons=['','M3 4H21V20H3Z M3 16L9 10L14 15L17 12L21 16 M17 8a1.5 1.5 0 1 1-
 let listMode=false,page=0,trail=[0],cursor=0,grid=false,sorted=false,layer=1
 const points=[[17,26],[24,21],[38,12],[50,18],[60,12],[72,16],[70,31],[55,34],[39,30],[28,38],[13,45],[22,54],[44,49],[61,51],[74,46],[32,65],[47,71],[66,66],[72,63]]
 points.push([6,28],[9,49],[18,41],[22,67],[34,24],[38,45],[49,29],[48,53],[58,22],[58,65],[67,43],[80,31],[81,55],[76,71],[29,50])
-sections.slice(1,5).forEach((title,i)=>{
+sections.slice(4,5).forEach((title,i)=>{
  const b=document.createElement('button')
- b.innerHTML=icon(icons[i+1])+title;b.dataset.page=i+1;b.onclick=()=>go(i+1);$('nav').append(b)
+ b.innerHTML=icon(icons[4])+title;b.dataset.page=4;b.onclick=()=>go(4);$('nav').append(b)
 })
 function action(id,path,fn){const b=$('#'+id);b.innerHTML=icon(path);b.onclick=fn}
 action('back','M15 5L8 12L15 19',()=>go(trail[--cursor],false))
@@ -49,11 +50,11 @@ function draw(){
  const b=document.createElement('button'),[x,y]=(page===4?[[17,26],[20,57],[62,9],[71,30]]:page===21?[[20,57],[62,9],[71,30]]:points)[i%points.length],photo=zoom!==undefined,folder=pos==='folder'
  const isFilm=cinemaItems.some(row=>row[1]===src);
  const isBook=movieBooks.some(row=>row[1]===src);
- const label=isFilm||src==='mantra'?name:photo?name+'.webp':name
+ const label=isFilm||src==='mantra'||src==='coppola-book'?name:photo?name+'.webp':name
  b.className='item'+(folder?' folder':'')+(src==='mantra'?' mantra-item':'')
  b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+[66,77,62,70][i%4]+'%;--ratio:'+['1','1.25','.83'][i%3]+';--tag:'+colors[tagOf(data[i])]
  b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label
- if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+imagePath(src)+') '+pos+' / '+(isBook||src==='mantra'?'contain':zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
+ if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+imagePath(src)+') '+pos+' / '+(isBook||src==='mantra'||src==='coppola-book'?'contain':zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
  else b.firstChild.innerHTML=icon('M5 2H14L19 7V22H5Z M14 2V7H19 M8 11H16 M8 15H16')
  if(listMode){
  for(const value of [folder?'Folder':photo?'Image':'Text',folder?'—':sections[9+tagOf(data[i])]]){
@@ -76,6 +77,7 @@ function draw(){
  }
  b.onclick=e=>{
  if(moved&&e.detail)return
+ if(src==='coppola-book'){openCoppolaBook();return;}
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
  const a=$('article');a.classList.toggle('film-note',isFilm);a.classList.toggle('watchlist-note',name==='watchlist.txt');a.style.whiteSpace='';
  if(isFilm){
@@ -120,7 +122,7 @@ action('list','M3 5H5 M9 5H22 M3 12H5 M9 12H22 M3 19H5 M9 19H22',()=>{
 const music=document.createElement('button'),player=$('#player'),audio=$('audio'),upload=$('#upload'),seek=$('#progress')
 music.id='music'
 music.innerHTML=icon('M8 17V5L21 2V15 M8 9L21 6 M8 17a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0 M21 15a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0')+'Music'
-$('nav').insertBefore(music,$('nav').children[5])
+$('nav').insertBefore(music,$('nav').children[1])
 music.onclick=()=>{player.hidden=!player.hidden;music.classList.toggle('active',!player.hidden)}
 $('#bar button').onclick=music.onclick
 const tracks=[]
