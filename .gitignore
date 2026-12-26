@@ -1,0 +1,12 @@
+*.zip
+*.rar
+*.7z
+*.log
+*.tmp
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.vercel/
