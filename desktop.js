@@ -70,7 +70,7 @@ function draw(){
  modal.showModal();return;
  }
  a.style.whiteSpace=photo?'':'pre-wrap';a.textContent=photo?label:src
- if(name==='watchlist.txt'&&!photo){a.replaceChildren();String(src).split(/\n\s*\n/).forEach((line,i)=>{const p=document.createElement(i===0?'h2':'p');const match=line.match(/^(.*?) (\(\d{4}\).*)$/);if(match){const mark=document.createElement('mark');mark.textContent=match[1];p.append(mark,document.createTextNode(' '+match[2]));}else p.textContent=line;a.append(p);});}
+ if(name==='watchlist.txt'&&!photo){a.replaceChildren();String(src).split(/\n\s*\n/).forEach((line,i)=>{const p=document.createElement(i===0?'h2':'p');const match=line.match(/^(.*?) (\(\d{4}\).*)$/);if(match){const title=document.createElement('strong');title.textContent=match[1];const [year,...credit]=match[2].split(' — ');const director=document.createElement('span');director.className='film-director';director.textContent=credit.length?' — '+credit.join(' — '):'';p.append(title,document.createTextNode(' '+year),director);}else p.textContent=line;a.append(p);});}
  if(photo){const img=new Image();img.src=src+'.webp';img.alt=name;a.prepend(img)}
  modal.showModal()
  }

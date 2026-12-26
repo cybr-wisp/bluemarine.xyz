@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,700&display=swap");
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;place-items:center;background:white;color:#323234;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 button,input{font:inherit;color:inherit;background:none;border:none;padding:0}button{cursor:pointer;border-radius:6px}button:hover{background:#0000000b}button:disabled{opacity:.32;cursor:default}
 main{display:flex;width:min(89vw,1140px,131vh);aspect-ratio:1.49;border:1px solid #c6c6c8;border-radius:12px;overflow:hidden;box-shadow:0 24px 45px -12px #0004,0 5px 15px #0001;container-type:inline-size}
@@ -130,7 +130,8 @@ article.watchlist-note{width:min(510px,76vw);font-family:"EB Garamond",Garamond,
 article.watchlist-note h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-style:normal;font-weight:500;font-size:16px;line-height:1.4;margin:0 0 18px;letter-spacing:normal;}
 article.watchlist-note p{margin:0 0 9px;}
 article.watchlist-note p:last-child{margin-bottom:0;}
-article.watchlist-note mark{background:linear-gradient(transparent 22%,#fff2b5 22%,#fff2b5 91%,transparent 91%);color:inherit;padding:0 .1em;box-decoration-break:clone;}
+article.watchlist-note strong{font-weight:700;background:none;}
+article.watchlist-note .film-director{font-size:14px;font-weight:400;}
 dialog:has(article.watchlist-note){padding:28px 32px;box-sizing:border-box;max-width:92vw;max-height:90vh;overflow:auto;}
 
 #files:not(.rows):not(.grid) .mantra-item { --x: 40% !important; --y: 34% !important; width: 160px; }
