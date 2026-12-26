@@ -35,3 +35,6 @@ Open http://localhost:8000 in your browser.
 ## Author
 
 Marie Sindhu
+
+## Sofia Coppola Archive
+Interactive photobook with StPageFlip, textured paper and desktop integration.
