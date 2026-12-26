@@ -31,12 +31,13 @@ function draw(){
  if(listMode&&data.length)files.innerHTML='<div class="headings"><span>Name</span><span>Kind</span><span>Tag</span></div>'
  data.forEach(([name,src,pos,zoom],i)=>{
  const b=document.createElement('button'),[x,y]=points[i%points.length],photo=zoom!==undefined,folder=pos==='folder'
- const isFilm=name===film[0]&&src===film[1];
+ const isFilm=cinemaItems.some(row=>row[1]===src);
+ const isBook=movieBooks.some(row=>row[1]===src);
  const label=isFilm?name:photo?name+'.webp':name
  b.className='item'+(folder?' folder':'')
  b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+[66,77,62,70][i%4]+'%;--ratio:'+['1','1.25','.83'][i%3]+';--tag:'+colors[tagOf(data[i])]
  b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label
- if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+src+'.webp) '+pos+' / '+(zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
+ if(folder)b.firstChild.innerHTML='<svg viewBox="0 0 100 80"><path fill="#72b9ee" d="M5 12Q5 7 11 7H38L48 17H89Q95 17 95 23V68Q95 74 89 74H11Q5 74 5 68Z"/><path fill="#9bd8ff" stroke="#72b9ee" d="M5 27Q5 22 11 22H89Q95 22 95 28V68Q95 74 89 74H11Q5 74 5 68Z"/><path stroke="#d5efff" d="M10 25H90"/></svg>';else if(photo)b.firstChild.style.background='url('+src+'.webp) '+pos+' / '+(isBook?'contain':zoom===100?'cover':zoom+'% '+zoom+'%')+' no-repeat'
  else b.firstChild.innerHTML=icon('M5 2H14L19 7V22H5Z M14 2V7H19 M8 11H16 M8 15H16')
  if(listMode){
  for(const value of [folder?'Folder':photo?'Image':'Text',folder?'—':sections[9+tagOf(data[i])]]){
@@ -62,9 +63,9 @@ function draw(){
  if(folder){if(src===20){$('#player').hidden=false;}go(src);return}
  const a=$('article');a.classList.toggle('film-note',isFilm);
  if(isFilm){
- a.innerHTML='<img class="film-header" src="la-pianiste.webp" alt="Still from La Pianiste"><h1>La Pianiste</h1><p class="film-subtitle">The Piano Teacher · 2001 · Michael Haneke</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
- const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-la-pianiste')||''}catch(e){};
- review.oninput=()=>{try{localStorage.setItem('bluemarine-la-pianiste',review.value)}catch(e){}};
+ a.innerHTML='<img class="film-header" src="'+src+'.webp" alt=""><h1>'+name+'</h1><p class="film-subtitle">'+(isBook?"Cinema archive":"The Piano Teacher · 2001 · Michael Haneke")+'</p><label for="film-review">My notes</label><textarea id="film-review" placeholder="Write your thoughts here…"></textarea>';
+ const review=a.querySelector('textarea');try{review.value=localStorage.getItem('bluemarine-'+src)||''}catch(e){};
+ review.oninput=()=>{try{localStorage.setItem('bluemarine-'+src,review.value)}catch(e){}};
  modal.showModal();return;
  }
  a.textContent=photo?label:src
